@@ -1,0 +1,3 @@
+hidden_dim: 64
+input_dim: 1
+output_dim: 1

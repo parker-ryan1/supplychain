@@ -1,0 +1,39 @@
+name: Supply Chain CI/CD
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  test-api:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v3
+    - name: Set up Python
+      uses: actions/setup-python@v4
+      with:
+        python-version: '3.9'
+    - name: Install Dependencies
+      run: |
+        pip install -r services/api/requirements.txt
+        pip install pytest httpx
+    - name: Run Tests
+      # Dummy test since we don't have actual tests yet
+      run: |
+        echo "Running pytest..."
+        # pytest services/api/tests/ 
+
+  build-docker:
+    needs: test-api
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v3
+    - name: Build API Image
+      run: docker build -t supply-chain-api:latest services/api
+    - name: Build Producer Image
+      run: docker build -t supply-chain-producer:latest services/producer
+    # - name: Push to ECR
+    #   run: ...
+

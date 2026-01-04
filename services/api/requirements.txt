@@ -1,0 +1,9 @@
+fastapi
+uvicorn
+aiokafka
+onnxruntime
+numpy
+pydantic
+prometheus-fastapi-instrumentator
+evidently
+pandas

@@ -1,0 +1,4 @@
+aiokafka
+faker
+asyncio
+
